@@ -39,13 +39,13 @@ function colorFor(dim: Dim, key: string): string {
   if (dim === "service") return SERVICE_COLORS[key] ?? SERVICE_COLORS.Other;
   if (dim === "provider") return PROVIDER_META[key]?.color ?? "#64748b";
   if (dim === "environment") return ENV_COLORS[key] ?? "#64748b";
-  // team
+  // team — cyan→magenta arc, same family as SERVICE_COLORS
   const teamColors: Record<string, string> = {
-    platform: "#22d3ee",
-    data: "#a78bfa",
-    backend: "#fbbf24",
-    frontend: "#fb923c",
-    ml: "#fb7185",
+    platform: "#22d3ee", // cyan
+    data: "#60a5fa", // blue
+    backend: "#a78bfa", // violet
+    frontend: "#e879f9", // orchid
+    ml: "#f055c3", // magenta
   };
   return teamColors[key] ?? "#64748b";
 }

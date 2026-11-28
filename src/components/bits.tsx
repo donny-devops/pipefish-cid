@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { fmtDelta } from "@/lib/format";
+import { fmtDelta, PROVIDER_META } from "@/lib/format";
 
 /* ------------------------------------------------------------------ */
 /* Panel — the console's base vessel: hairline border, flat, no nesting */
@@ -49,7 +49,7 @@ export function PanelHeader({
 }
 
 /* ------------------------------------------------------------------ */
-/* Delta badge — semantic color: down spend = good (mint)              */
+/* Delta badge — semantic color: down spend = good (deep cyan)         */
 /* ------------------------------------------------------------------ */
 export function DeltaBadge({
   pct,
@@ -152,19 +152,15 @@ export function ErrorState({
 /* Provider + status chips                                            */
 /* ------------------------------------------------------------------ */
 export function ProviderChip({ provider }: { provider: string }) {
-  const meta =
+  const short =
     { aws: "AWS", azure: "AZ", gcp: "GCP" }[provider] ?? provider.toUpperCase();
   return (
     <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">
       <span
         className="inline-block h-[7px] w-[7px]"
-        style={{
-          background:
-            { aws: "#fb923c", azure: "#22d3ee", gcp: "#f055c3" }[provider] ??
-            "#64748b",
-        }}
+        style={{ background: PROVIDER_META[provider]?.color ?? "#64748b" }}
       />
-      {meta}
+      {short}
     </span>
   );
 }

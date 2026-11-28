@@ -20,10 +20,10 @@
     --ink: 222 47% 11%;
     --ink-2: 220 14% 40%;
     --live: 190 95% 32%; /* PipeFish cyan */
-    --ok: 160 84% 30%;
+    --ok: 190 92% 30%; /* deep cyan */
     --warn: 36 96% 40%;
-    --crit: 0 74% 48%;
-    --info: 217 91% 50%;
+    --crit: 334 80% 46%; /* hot rose, magenta family */
+    --info: 262 70% 52%; /* violet */
     --pulse: 320 85% 45%; /* PipeFish magenta */
 
     /* ---------- semantic ---------- */
@@ -72,10 +72,10 @@
     --ink: 210 30% 92%;
     --ink-2: 217 20% 62%;
     --live: 187 92% 55%; /* PipeFish cyan #22d3ee */
-    --ok: 158 64% 52%; /* mint #34d399 */
-    --warn: 43 96% 56%; /* amber #fbbf24 */
-    --crit: 0 91% 71%; /* red #f87171 */
-    --info: 199 89% 60%;
+    --ok: 187 90% 48%; /* deep cyan — "healthy" lives inside the brand family */
+    --warn: 43 96% 56%; /* amber — universal attention signal, kept off-spectrum on purpose */
+    --crit: 330 90% 62%; /* hot rose — sits on the magenta pole, reads as critical */
+    --info: 262 90% 68%; /* violet — midpoint of the cyan→magenta arc */
     --pulse: 317 90% 66%; /* PipeFish magenta #f055c3 */
 
     --background: var(--bg);
@@ -221,8 +221,8 @@
 
   .depth-bg {
     background:
-      radial-gradient(1100px 480px at 85% -10%, hsl(var(--live) / 0.07), transparent 60%),
-      radial-gradient(900px 520px at -10% 110%, hsl(var(--pulse) / 0.06), transparent 55%),
+      radial-gradient(1100px 480px at 85% -10%, hsl(var(--live) / 0.10), transparent 60%),
+      radial-gradient(900px 520px at -10% 110%, hsl(var(--pulse) / 0.09), transparent 55%),
       hsl(var(--background));
   }
 }
