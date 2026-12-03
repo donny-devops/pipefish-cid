@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 214 32% 96%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 222 47% 11%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 214 32% 91%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 214 32% 91%;
+    --muted-foreground: 215 16% 41%;
+    --accent: 214 32% 91%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 20% 82%;
+    --input: 214 20% 82%;
+    --ring: 199 89% 40%;
+    --radius: 0.25rem;
+    /* PipeFish console accents */
+    --live: 160 84% 32%;
+    --crit: 0 72% 45%;
+  }
+
+  .dark {
+    --background: 222 47% 4%;
+    --foreground: 210 40% 96%;
+    --card: 222 40% 7%;
+    --card-foreground: 210 40% 96%;
+    --popover: 222 40% 7%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 210 40% 96%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 28% 14%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 217 28% 14%;
+    --muted-foreground: 215 20% 60%;
+    --accent: 217 28% 16%;
+    --accent-foreground: 210 40% 96%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 28% 18%;
+    --input: 217 28% 18%;
+    --ring: 199 89% 55%;
+    --live: 160 84% 45%;
+    --crit: 0 84% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer components {
+  /* Status LED dot used across the console chrome. */
+  .led {
+    @apply inline-block h-2 w-2 shrink-0 rounded-full;
+  }
+  .led-live {
+    background-color: hsl(var(--live));
+    box-shadow: 0 0 6px hsl(var(--live));
+  }
+  .led-crit {
+    background-color: hsl(var(--crit));
+    box-shadow: 0 0 6px hsl(var(--crit));
+  }
+
+  /* Deep-space backdrop with a faint horizon glow. */
+  .depth-bg {
+    background:
+      radial-gradient(
+        120% 80% at 50% -20%,
+        hsl(var(--accent)) 0%,
+        transparent 60%
+      ),
+      hsl(var(--background));
+  }
+
+  /* CRT-style scanline overlay. */
+  .scanlines {
+    position: relative;
+  }
+  .scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      hsl(var(--foreground) / 0.03) 3px
+    );
+  }
+}
